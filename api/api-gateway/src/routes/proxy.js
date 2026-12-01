@@ -77,10 +77,11 @@ const LARAVEL_PREFIXES = [
 const createProxyRouter = (services = config.services) => {
   const router = express.Router();
 
-  const authProxy = createServiceProxy(services.auth, { "^/api/auth": "" });
-  const analyticsProxy = createServiceProxy(services.analytics, {
-    "^/api/analytics": "",
-  });
+  const authProxy = createServiceProxy(services.auth, (path) => `/api/auth${path}`);
+  const analyticsProxy = createServiceProxy(
+    services.analytics,
+    (path) => `/api/v1/analytics${path}`,
+  );
   const legacyBillingProxy = createServiceProxy(services.billing, legacyBillingRewrite);
   const laravelProxy = createServiceProxy(services.billing, forwardOriginalPath);
 

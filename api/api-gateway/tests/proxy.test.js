@@ -65,7 +65,7 @@ describe("API Gateway proxy routing", () => {
   it("forwards /api/auth/* to the auth service", async () => {
     const res = await request(app).post("/api/auth/login").send({ email: "a@b.c" });
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ service: "auth", url: "/login" });
+    expect(res.body).toEqual({ service: "auth", url: "/api/auth/login" });
     expect(authCalls[0].method).toBe("POST");
     expect(authCalls[0].body).toContain("a@b.c");
   });
@@ -73,7 +73,7 @@ describe("API Gateway proxy routing", () => {
   it("forwards /api/analytics/* to the analytics service", async () => {
     const res = await request(app).get("/api/analytics/dashboard");
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ service: "analytics", url: "/dashboard" });
+    expect(res.body).toEqual({ service: "analytics", url: "/api/v1/analytics/dashboard" });
   });
 
   it("forwards /api/billing/* to Laravel with the /api prefix restored", async () => {
