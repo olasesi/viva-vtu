@@ -18,6 +18,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/src ./src
 COPY --from=build /app/prisma ./prisma
+RUN mkdir -p /app/logs && chown -R appuser:nodejs /app/logs
 
 USER appuser
 EXPOSE 3001
