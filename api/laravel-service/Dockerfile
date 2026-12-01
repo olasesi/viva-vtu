@@ -15,6 +15,7 @@ RUN apt-get update && apt-get install -y \
     zip \
     unzip \
     libpq-dev \
+    nginx \
     && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl opcache \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
@@ -38,25 +39,23 @@ COPY --chown=${user}:www-data . /var/www/html
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# Set permissions
-RUN chown -R ${user}:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+# Ensure writable framework directories exist
+RUN mkdir -p \
+        storage/framework/cache/data \
+        storage/framework/sessions \
+        storage/framework/views \
+        storage/logs \
+        bootstrap/cache \
+    && chown -R ${user}:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Copy environment file
-RUN cp .env.example .env || true
+# Nginx + PHP-FPM entrypoint (serves HTTP on 8000)
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY docker/start-web.sh /usr/local/bin/start-web.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/start-web.sh \
+    && rm -f /etc/nginx/sites-enabled/default
 
-# Generate application key
-RUN php artisan key:generate || true
+EXPOSE 8000
 
-# Run migrations
-RUN php artisan migrate --force || true
-
-# Cache config
-RUN php artisan config:cache || true
-RUN php artisan route:cache || true
-RUN php artisan view:cache || true
-
-USER ${user}
-
-EXPOSE 9000
-
-CMD ["php-fpm"]
+ENTRYPOINT ["entrypoint.sh"]
+CMD ["start-web.sh"]

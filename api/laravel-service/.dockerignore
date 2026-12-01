@@ -8,6 +8,7 @@ docker-compose.*.yml
 README.md
 .phpunit.result.cache
 node_modules
+vendor
 tests
 .vscode
 .idea
