@@ -215,7 +215,7 @@ services:
     environment:
       DEBUG: "False"
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
-      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-viva-vtu.ahmed-olusesi.com,localhost,127.0.0.1}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-viva-vtu.ahmed-olusesi.com,localhost,127.0.0.1},analytics-service,analytics-service:8001
       DB_NAME: ${DB_DATABASE:-viva_vtu}_analytics
       DB_USER: ${DB_USERNAME:-viva}
       DB_PASSWORD: ${DB_PASSWORD}
