@@ -24,7 +24,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_filters',
     'drf_spectacular',
-    'drf_spectacular.sidecar',
+    'drf_spectacular_sidecar',
     'django_celery_beat',
     # Local
     'analytics',
@@ -133,6 +133,9 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
     'TAGS': [
         {'name': 'Analytics', 'description': 'Dashboard and analytics endpoints'},
         {'name': 'Transactions', 'description': 'Transaction event management'},
