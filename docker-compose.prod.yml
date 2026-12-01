@@ -66,7 +66,7 @@ x-billing-env: &billing-env
   MAIL_FROM_ADDRESS: ${MAIL_FROM:-noreply@ahmed-olusesi.com}
   MAIL_FROM_NAME: Viva VTU
   CORS_ORIGINS: ${CORS_ORIGIN:-https://viva-vtu.ahmed-olusesi.com}
-  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+  JWT_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
   AUTH_SERVICE_URL: http://auth-service:3001
   TRANSACTION_PIN_THRESHOLD: ${TRANSACTION_PIN_THRESHOLD:-0}
   RECURRING_MAX_FAILURES: ${RECURRING_MAX_FAILURES:-3}
@@ -151,6 +151,7 @@ services:
 
   billing-service:
     build: *billing-build
+    image: viva-vtu-billing:latest
     restart: always
     environment:
       <<: *billing-env
@@ -173,7 +174,8 @@ services:
       start_period: 60s
 
   billing-worker:
-    build: *billing-build
+    image: viva-vtu-billing:latest
+    pull_policy: never
     restart: always
     environment:
       <<: *billing-env
@@ -189,7 +191,8 @@ services:
       - viva-network
 
   billing-scheduler:
-    build: *billing-build
+    image: viva-vtu-billing:latest
+    pull_policy: never
     restart: always
     environment:
       <<: *billing-env
@@ -251,7 +254,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
-      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      JWT_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
       AUTH_SERVICE_URL: http://auth-service:3001
       BILLING_SERVICE_URL: http://billing-service:8000
       ANALYTICS_SERVICE_URL: http://analytics-service:8001

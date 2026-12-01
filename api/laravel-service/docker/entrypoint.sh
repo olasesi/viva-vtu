@@ -3,6 +3,9 @@ set -eu
 
 cd /var/www/html
 
+mkdir -p storage/logs bootstrap/cache
+chown -R www-data:www-data storage/logs bootstrap/cache 2>/dev/null || true
+
 if [ -z "${APP_KEY:-}" ]; then
   if [ "${APP_ENV:-production}" = "production" ]; then
     echo "ERROR: APP_KEY is not set" >&2
